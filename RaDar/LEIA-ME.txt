@@ -1,0 +1,123 @@
+RaDar v4.6.0
+Faça backup antes de publicar. Use o mesmo endereço do cadastro original.
+Após publicar, feche e abra o aplicativo e confira v4.6.0 na tela inicial.
+
+LEITURA DE PRODUTOS
+Toque no símbolo verde. Centralize o nome, a variante e a quantidade.
+O OCR neural roda no aparelho e cruza as palavras com as descrições.
+A câmera também procura o EAN. A primeira leitura prepara o motor local.
+O resultado verde pausa a câmera. Escolha Confirmar e ver localização
+ou Novo escaneamento. Confira a variante e o tamanho antes de guardar.
+Com mais de um local, escolha a posição desejada. A bipagem em Etiquetas
+continua coletando EANs em sequência.
+
+NOVO MÓDULO
+Dentro da seção, abra Novo módulo e selecione um PDF opcional.
+Automático lê o texto e usa OCR nas páginas sem linhas de produto.
+Use Imagem para forçar OCR em PDFs com texto parcial. O formato esperado
+é PRATELEIRA 1 seguido de linhas com posição, RD, EAN e descrição.
+Confira a tabela editável e eventuais páginas sem itens antes de criar.
+O módulo usa a maior prateleira identificada e guarda o PDF no aparelho
+se houver espaço. Fotos de gôndolas sem uma tabela legível exigem cadastro.
+O OCR pode confundir números, especialmente com fotos pequenas ou tortas.
+
+ATUALIZAÇÃO RECOMENDADA: CLOUDFLARE COMPLETO
+A versão completa é a recomendada para o problema das fotos. Inclui
+o Worker de consulta de catálogo e de imagens do CDN oficial, além
+do aplicativo. Não depende de CORS para a consulta oficial.
+1. No computador, extraia RaDar_v4.6_Cloudflare_Completo.zip.
+2. Instale Node.js LTS (https://nodejs.org/) se ainda não tiver.
+3. Abra PUBLICAR.cmd. Use a mesma conta Cloudflare do seu Worker
+   broad-cake-5f65. O comando de publicação solicitará login se necessário.
+4. Aguarde a confirmação. Abra no iPhone, pelo Safari:
+   https://broad-cake-5f65.felipesouzapimenta.workers.dev/
+5. Confira /api/radar-status: deve mostrar version:4.6.0 e catalogProxy:true.
+   Depois, recarregue a página para receber a nova interface.
+
+PUBLICAÇÃO ALTERNATIVA: ENVIO DIRETO
+Se quiser usar o painel como antes, envie RaDar_v4.6_Envio_Direto.zip em
+Deployments > New deployment, no mesmo Worker. Este ZIP contém apenas
+assets estáticos; a captura, OCR e armazenamento local funcionam, mas
+o catálogo depende do acesso direto do navegador à Drogasil.
+Não arraste o ZIP completo para o painel de envio de assets.
+
+FOTOS — FILA GLOBAL
+- A versão inclui 51 imagens oficiais verificadas pelo RD no módulo
+  Avène original. Os códigos 349800, 81075, 81073, 21660, 9963 e 9964
+  ficaram sem imagem confirmada na consulta inicial. A fila tenta os
+  códigos novamente no aparelho. A cobertura de outros módulos depende
+  do catálogo e das imagens salvas, importadas ou escolhidas na loja.
+- O painel Fotos mostra RaDar 4.6 e o tipo de publicação.
+- A fila processa até duas consultas com limites independentes e três
+  validações locais. Uma consulta sem resposta expira em 16,5 segundos.
+  Ao esgotar as tentativas, o item fica para revisão. O total confirmado
+  exclui as prévias de PDF. As fotos manuais continuam com prioridade.
+- A seleção prioriza caixas quando as identifica na galeria do produto.
+  Se o catálogo mostrar apenas o frasco, mantenha a foto ou toque no
+  produto e escolha Adicionar foto ou escolher caixa.
+- A fila começa com todos os módulos cadastrados (um registro por RD).
+- Abra o contador Fotos no cabeçalho para verificar fotos confirmadas,
+  itens na fila, itens para revisão e o progresso de cada módulo.
+- O módulo aberto tem prioridade. A fila não abandona os demais.
+- Primeiro reutiliza fotos locais, cache, catálogo importado e prévias
+  de PDF. Procura pelo código RD e, se necessário, pelo EAN, confirmando
+  a identidade pelos códigos. A foto escolhida pode ser corrigida.
+- Falhas temporárias recebem novas tentativas com intervalo e não
+  interrompem os outros itens. O progresso fica salvo no aparelho.
+- Se a fonte recusar consultas ou aplicar limite, a fila respeita
+  a pausa autorizada. Fotos locais continuam disponíveis. Reabra
+  o painel de fotos e toque Tentar novamente após o intervalo.
+- Se a fonte não disponibilizar foto correspondente, use a opção de
+  adicionar foto, importar foto pelo RD/EAN ou importar catálogo.
+  Uma busca sem resultado não é garantia de que o produto não exista.
+- No iPhone mantenha o RaDar aberto durante as buscas. O Safari pode
+  suspender a página em segundo plano; ela retoma ao voltar.
+- As novas fotos dependem da disponibilidade do catálogo oficial;
+  não é possível assegurar que haja foto para todos os produtos.
+
+RECURSOS DA VERSÃO ANTERIOR
+- Confira a versão na abertura e em Configurações. Se a versão anterior
+  persistir, feche todas as janelas do RaDar e abra novamente com internet.
+- No módulo, abra a importação de PDF e escolha Automático, Imagem
+  (OCR) ou Texto. O modo automático tenta OCR nas páginas sem produtos
+  reconhecidos. Para tabelas parcialmente legíveis, use Imagem.
+- Confira e corrija o texto, RD, EAN, prateleiras e frentes antes de
+  confirmar a leitura por OCR. Prefira páginas retas e bem iluminadas.
+  O OCR pode errar números ou omitir linhas. Não substitua o módulo sem
+  conferir os dados e ter um backup.
+- Leitor adicional ZXing-C++ via WebAssembly com rotação e inversão.
+  Mostre o código inteiro com margens claras e sem reflexos.
+
+- Bip e destaque visual acompanham a leitura. Vibração funciona
+  nos aparelhos/navegadores que oferecem a API de vibração.
+  O Safari do iPhone não disponibiliza esta API: bip e destaque
+  visual permanecem ativos, sem vibração garantida.
+- Em Config > Preparar uso offline, baixe o motor de OCR e fotos.
+  O primeiro uso de OCR pode demorar. Nenhuma foto da câmera é
+  enviada a um serviço de inteligência artificial.
+  
+VALIDADE (meses de calendário a partir de hoje)
+- Vermelho: Impróprio, vencido ou vence em até 2 meses.
+- Laranja: Vencidinho, mais de 2 e até 4 meses.
+- Verde: Observação, mais de 4 e até 8 meses.
+- Acima de 8 meses, o lote permanece salvo, fora do painel de alertas.
+  Datas no fim do mês usam o último dia válido do mês de destino.
+
+BIPAGEM E QR
+EANs válidos entram automaticamente com vírgula e quebra de linha.
+Concluir abre um QR Code; se o volume não couber em um, divida em partes.
+O leitor do PC precisa aceitar QR Code (2D) e quebras de linha.
+Teste no Bloco de Notas antes de usar o Pricefy. TXT e folha EAN continuam.
+
+DADOS LOCAIS / BACKUP
+Mantenha o mesmo endereço HTTPS e navegador para preservar cadastros,
+fotos, PDFs, lotes e EANs locais. Antes de publicar, exporte um backup.
+No Safari, Compartilhar > Adicionar à Tela de Início instala o aplicativo.
+Prepare o uso offline com internet. Cadastros, fotos baixadas, PDFs locais,
+OCR preparado, leitura EAN e QR ficam disponíveis sem rede.
+O navegador pode remover armazenamento local por falta de espaço: exporte
+backups periódicos. Fotos externas sem permissão CORS podem permanecer
+apenas no cache local. Não limpe os dados do Safari durante a atualização.
+A URL HTTPS não é automaticamente privada; configure Cloudflare Access
+se precisar limitar o acesso.
+
